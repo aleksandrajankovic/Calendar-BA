@@ -359,10 +359,15 @@ export default async function Home({ searchParams, pageMonth }) {
   ]);
 
   // Period preko više mjeseci: traka ispod piše cijeli raspon ("Novembar – Decembar 2026"), ne samo
-  // tekući mjesec; strelice vode samo na popunjene mjesece prije/poslije perioda — ako ih nema, traka se ne prikazuje.
+  // tekući mjesec; strelice vode samo na popunjene mjesece prije/poslije perioda — ako ih nema, traka se i dalje
+  // prikazuje (kao oznaka perioda) sa neaktivnim strelicama.
   const spansMonths = !!advent && (advent.start.y !== advent.end.y || advent.start.m !== advent.end.m);
-  const pagLabel = spansMonths ? `${MONTH_NAMES_BS[advent.start.m]} – ${MONTH_NAMES_BS[advent.end.m]}` : null;
-  const showPagination = !spansMonths || !!prevMonth || !!nextMonth;
+  const pagLabel = !spansMonths
+    ? null
+    : advent.start.y === advent.end.y
+      ? `${MONTH_NAMES_BS[advent.start.m]} – ${MONTH_NAMES_BS[advent.end.m]} ${advent.end.y}`
+      : `${MONTH_NAMES_BS[advent.start.m]} ${advent.start.y} – ${MONTH_NAMES_BS[advent.end.m]} ${advent.end.y}`;
+  const showPagination = true;
 
   return (
     <div className="min-h-[100dvh] flex flex-col overflow-hidden">
