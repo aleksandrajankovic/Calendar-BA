@@ -46,9 +46,12 @@ export const metadata = {
       "Budite u toku s dnevnim ponudama, otkrijte nove promocije i iskoristite ekskluzivne nagrade uz Meridianbet Kalendar promocija.",
     images: ["https://cloud.merbet.com/Preview-image/calendar-universal.png"],
   },
+  // calendar.meridianbet.ba se prikazuje samo u iframe-u na meridianbet.ba,
+  // pa sam domen ne ide u Google (ni stranice ni slike) — SEO ostaje glavnom sajtu
   robots: {
-    index: true,
-    follow: true,
+    index: false,
+    follow: false,
+    noimageindex: true,
   },
 };
 

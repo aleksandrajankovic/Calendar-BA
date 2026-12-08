@@ -1,6 +1,5 @@
 // src/app/robots.js
-import { BASE_URL } from "@/lib/calendarUrls";
-
+// Crawl ostaje dozvoljen da bi Google video noindex i izbacio stare rezultate; bez sitemap-a
 export default function robots() {
   return {
     rules: [
@@ -10,6 +9,5 @@ export default function robots() {
         disallow: ["/admin", "/login", "/api/"],
       },
     ],
-    sitemap: `${BASE_URL}/sitemap.xml`,
   };
 }
