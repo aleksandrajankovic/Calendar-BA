@@ -128,6 +128,12 @@ function Door({ day, index, isOpen, canOpen, adminPreview, hint, extraClass, onD
         ))}
       </button>
 
+      {/* otvoren prozorčić: datum ostaje vidljiv kao pločica u gornjem lijevom uglu rama */}
+      <span className={s.date} aria-hidden="true">
+        <b>{day.d}</b>
+        {MONTHS[day.m].slice(0, 3)}
+      </span>
+
       {day.state === "future" && (
         <span className={s.lock} aria-hidden="true">
           <svg>
