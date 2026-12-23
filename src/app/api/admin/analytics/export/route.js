@@ -21,7 +21,6 @@ const pad = (n) => String(n).padStart(2, "0");
 export async function GET(req) {
   const session = await getAdminFromRequest(req);
   if (!session) return new Response("Unauthorized", { status: 401 });
-  if (!session.isSuper) return new Response("Forbidden", { status: 403 });
 
   try {
     const params = new URL(req.url).searchParams;

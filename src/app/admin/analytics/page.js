@@ -29,7 +29,6 @@ export default function AnalyticsPage() {
     let cancelled = false;
     fetch(`/api/admin/analytics?from=${from}&to=${to}`)
       .then((r) => {
-        if (r.status === 403) throw new Error("Only super admins can see analytics.");
         if (!r.ok) throw new Error("Failed to load analytics.");
         return r.json();
       })
@@ -59,7 +58,7 @@ export default function AnalyticsPage() {
         <div>
           <h1 className="text-xl font-semibold text-neutral-900">Analytics</h1>
           <p className="text-sm text-neutral-500">
-            Calendar views and clicks. Admin preview is not counted. Visible to super admins only.
+            Calendar views and clicks. Admin preview is not counted.
           </p>
         </div>
         <div className="flex flex-wrap items-end gap-3 text-sm">

@@ -1,5 +1,4 @@
 "use client";
-import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -8,22 +7,11 @@ const items = [
   { href: "/admin/weekly-plan", label: "Monthly Promotions" },
   { href: "/admin/specials", label: "Special Promotions" },
   { href: "/admin/calendar-style", label: "Calendar Styling" },
+  { href: "/admin/analytics", label: "Analytics" },
 ];
-
-// Za sada samo za super admina (API to isto provjerava)
-const superItems = [{ href: "/admin/analytics", label: "Analytics" }];
 
 export default function SidebarNav({ className = "", topOffsetPx = 56 }) {
   const pathname = usePathname();
-  const [isSuper, setIsSuper] = useState(false);
-
-  useEffect(() => {
-    fetch("/api/admin/me")
-      .then((r) => (r.ok ? r.json() : null))
-      .then((me) => setIsSuper(Boolean(me?.isSuper)))
-      .catch(() => {});
-  }, []);
-
   return (
     <aside
       className={
@@ -34,7 +22,7 @@ export default function SidebarNav({ className = "", topOffsetPx = 56 }) {
     >
       <nav aria-label="Sidebar">
         <ul className="text-[13px]">
-          {(isSuper ? [...items, ...superItems] : items).map((item) => {
+          {items.map((item) => {
             const active   = pathname === item.href;
             const expanded = item.children && pathname.startsWith(item.href);
 
